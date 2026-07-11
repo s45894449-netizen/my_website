@@ -1,0 +1,181 @@
+import http.server
+import socketserver
+
+html_content = """
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Shivani's Ultimate Master Hub 🚀</title>
+    <style>
+        body { 
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
+            text-align: center; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            padding: 20px;
+            color: #fff;
+            margin: 0;
+        }
+        .card { 
+            background: rgba(0, 0, 0, 0.85); 
+            padding: 25px; 
+            border-radius: 25px; 
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.5); 
+            display: inline-block; 
+            max-width: 480px;
+            margin-top: 10px;
+            border: 2px solid #38ef7d;
+        }
+        h1 { color: #fff; font-size: 32px; margin-bottom: 5px; text-shadow: 0 0 10px #38ef7d; }
+        h2 { color: #dbffea; font-size: 18px; margin-top: 0; font-weight: 400; }
+        p { font-size: 15px; color: #e0e0e0; line-height: 1.5; }
+        
+        .box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px dashed rgba(255, 255, 255, 0.3);
+        }
+        
+        button {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        
+        .video-container {
+            margin-top: 10px;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; border: 0;
+        }
+
+        .skill-badge {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: black;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 4px;
+            font-size: 13px;
+        }
+        
+        .display-text {
+            font-size: 16px;
+            color: #fff;
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 12px;
+            border-radius: 10px;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- 1. Shivani Ka Account / Profile Box -->
+        <div class="box" style="border: 2px solid #00f2fe; background: rgba(0, 242, 254, 0.05);">
+            <h1 style="text-shadow: 0 0 10px #00f2fe;">Shivani ✨</h1>
+            <h2>🚀 Senior Web & App Developer</h2>
+            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 10px 0;">
+            <p>Welcome to my official empire! Maine is website ko apne <b>Android Tablet</b> par Python programming se banaya hai.</p>
+            <div>
+                <span class="skill-badge">💻 Python Expert</span>
+                <span class="skill-badge">🌐 Web Designer</span>
+                <span class="skill-badge">📱 App Creator</span>
+            </div>
+        </div>
+        
+        <!-- 2. Asli Gaana (YouTube Player - Tum Hi Ho) -->
+        <div class="box" style="border: 1px solid #ff4757;">
+            <h3>🎵 Music Zone</h3>
+            <div class="video-container">
+                <!-- Tum Hi Ho Song Embed Link -->
+                <iframe src="https://www.youtube.com/embed/IJq0yyWug1k" allowfullscreen></iframe>
+            </div>
+            <p style="font-size: 12px; margin-top:5px; color:#ffccd2;">(Play dabakar asli gaana suniye!)</p>
+        </div>
+
+        <!-- 3. Chutkula Section -->
+        <div class="box" style="border: 1px solid #f1c40f;">
+            <h3>😂 Hasi Ke Chatkare</h3>
+            <button onclick="revealJoke()" style="background:#f1c40f; color: black;">Chutkula Sunao! 🎭</button>
+            <div id="joke-text" class="display-text" style="border-left: 4px solid #f1c40f; text-align: left;">Ek bar button dabao phir hasi dekho! 😉</div>
+        </div>
+
+        <!-- 4. Secret Game / Fortune Teller -->
+        <div class="box" style="border: 1px solid #00a8ff;">
+            <h3>🔮 Fortune Teller Box</h3>
+            <button onclick="revealSecret()" style="background:#00a8ff; color: white;">Magic Button Dabayein ✨</button>
+            <div id="secret-text" class="display-text" style="border-left: 4px solid #00a8ff; color: #fbc531; font-weight: bold;">Aapka naseeb kya kehta hai?</div>
+        </div>
+
+        <!-- 5. Like Counter -->
+        <div class="box">
+            <h3>Website Kaisi Lagi? ❤️</h3>
+            <button onclick="giveLike()" style="background:#ff4757; color:white; font-size: 16px;">❤️ Like | <span id="like-count">0</span></button>
+        </div>
+    </div>
+
+    <script>
+        let likes = 0;
+        function giveLike() { 
+            likes++; 
+            document.getElementById("like-count").innerText = likes; 
+        }
+        
+        function revealSecret() {
+            const messages = [
+                "🌟 Aap bohot kismat wale hain jo Shivani ke dost hain!",
+                "🍦 Aapko jaldi hi ek free ice-cream/party milne wali hai!",
+                "🧠 Aapka dimaag computer se bhi 10 guna tez chalta hai!",
+                "🚀 Aaj ka din aapke liye bohot shaandar aur lucky hone wala hai!",
+                "💎 Aap poori duniya mein ek sachhe aur heere jaise insan hain!"
+            ];
+            document.getElementById("secret-text").innerText = messages[Math.floor(Math.random() * messages.length)];
+        }
+
+        function revealJoke() {
+            const jokes = [
+                "1. 👨‍🏫 Teacher: Chand par pehla kadam kisne rakha?<br>👦 Pappu: Neil Armstrong ne.<br>👨‍🏫 Teacher: Aur doosra?<br>👦 Pappu: Langdi khelne thodi gaye the sir, doosra bhi unhone hi rakha! 😂",
+                "2. 👨 Santa doctor se: Doctor sahab, sapne mein bandar cricket khelte hain.<br>🩺 Doctor: Yeh goli sone se pehle kha lena.<br>👨 Santa: Kal se khaoonga sir, aaj toh final match hai! 🏏😂",
+                "3. 👦 Chintu: Papa, naye teacher ne aaj meri tareef ki!<br>👨 Papa: Wah! Kya kaha?<br>👦 Chintu: Unhone kaha ki poori class mein tere jaisa gadha aaj tak nahi dekha! 🐴😂",
+                "4. 👨‍🏫 Teacher: Pappu, batao 'Ganga' kisne nikali thi?<br>👦 Pappu: Sir, maine toh nahi nikali, main toh kal school bhi nahi aaya tha! 🏃‍♂️😂",
+                "5. 🩺 Doctor: Aapka wazan badh gaya hai, roz 5 kilometer dauda karo.<br>👨 Patient: Doctor sahab daud toh loon, par raste mein koi mil gaya toh kaun samjhayega ki main bina baat ke kyu bhaag raha hoon! 🏃‍♂️💨",
+                "6. 👨‍¼ Mummy: Beta, 5 kilo shakkar lekar aa, aur agar raste mein kele dikhein toh 12 le aana.<br>👦 Beta dukan par kele dekh kar 12 kilo shakkar le aaya! 🍌😂",
+                "7. 👦 Ek bacha ro raha tha. Pucha: Kyu ro rahe ho?<br>👶 Bacha: Mummy ne maara.<br>🧑 Aadmi: Kyu?<br>👶 Bacha: Maine unhe 'Aunty' bol diya, toh unhone thappad maar diya! 😂",
+                "8. 🧔 Golu: Bhai, tera dimaag toh bilkul computer jaisa chalta hai!<br>🧑 Molu: Woh kaise?<br>🧔 Golu: Kyuki do-teen thappad na maro, tab tak dimaag chalta hi nahi! 💻😂"
+            ];
+            document.getElementById("joke-text").innerHTML = jokes[Math.floor(Math.random() * jokes.length)];
+        }
+    </script>
+</body>
+</html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(fhtml_content if 'fhtml_content' in locals() else html_content)
+
+PORT = 8000
+Handler = http.server.SimpleHTTPRequestHandler
+socketserver.TCPServer.allow_reuse_address = True
+
+try:
+    with socketserver.TCPServer(("", PORT), Handler) as httpd:
+        print("--- SHIVANI'S HUB WITH REAL SONG RUNNING ---")
+        httpd.serve_forever()
+except Exception as e:
+    print("Server running. Refresh Chrome!")
